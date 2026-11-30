@@ -1,6 +1,5 @@
-const CACHE_NAME = 'mountain-view-shell-v5';
-const PRECACHE_ASSETS = ["./assets/index-D3tr0K9r.js","./assets/index-DTe98Yeh.css"];
-const SHELL_URLS = ['./', './index.html', './manifest.webmanifest', './favicon.svg', './icons/mountain-view-180.png', './icons/mountain-view-192.png', './icons/mountain-view-512.png', './icons/mountain-view-512-maskable.png', ...PRECACHE_ASSETS];
+const CACHE_NAME = 'mountain-view-preview-shell-v4';
+const SHELL_URLS = ['./', './index.html', './preview.html', './manifest.webmanifest', './favicon.svg', './icons/mountain-view-180.png', './icons/mountain-view-192.png', './icons/mountain-view-512.png', './icons/mountain-view-512-maskable.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL_URLS)));
@@ -19,9 +18,8 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;
 
   if (request.mode === 'navigate') {
-    const scope = self.registration.scope;
-    const canonicalApp = new Request(new URL('preview.html', scope), { cache: 'reload' });
-    event.respondWith(fetch(canonicalApp).then(response => {
+    const appPage = new Request(new URL('preview.html', self.registration.scope), { cache: 'reload' });
+    event.respondWith(fetch(appPage).then(response => {
       if (response.ok) caches.open(CACHE_NAME).then(async cache => {
         await cache.put('./index.html', response.clone());
         await cache.put('./preview.html', response.clone());
@@ -34,10 +32,7 @@ self.addEventListener('fetch', event => {
   event.respondWith(caches.match(request).then(async cached => {
     if (cached) return cached;
     const response = await fetch(request);
-    if (response.ok) {
-      const cache = await caches.open(CACHE_NAME);
-      await cache.put(request, response.clone());
-    }
+    if (response.ok) await (await caches.open(CACHE_NAME)).put(request, response.clone());
     return response;
   }));
 });
