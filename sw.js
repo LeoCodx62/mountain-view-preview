@@ -1,5 +1,6 @@
-const CACHE_NAME = 'mountain-view-preview-shell-v4';
-const SHELL_URLS = ['./', './index.html', './preview.html', './manifest.webmanifest', './favicon.svg', './icons/mountain-view-180.png', './icons/mountain-view-192.png', './icons/mountain-view-512.png', './icons/mountain-view-512-maskable.png'];
+const CACHE_NAME = 'mountain-view-shell-v5';
+const PRECACHE_ASSETS = ["./assets/index-CILvOH2Z.js","./assets/index-DTe98Yeh.css"];
+const SHELL_URLS = ['./', './index.html', './manifest.webmanifest', './favicon.svg', './icons/mountain-view-180.png', './icons/mountain-view-192.png', './icons/mountain-view-512.png', './icons/mountain-view-512-maskable.png', ...PRECACHE_ASSETS];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL_URLS)));
@@ -33,7 +34,11 @@ self.addEventListener('fetch', event => {
   event.respondWith(caches.match(request).then(async cached => {
     if (cached) return cached;
     const response = await fetch(request);
-    if (response.ok) await (await caches.open(CACHE_NAME)).put(request, response.clone());
+    if (response.ok) {
+      const cache = await caches.open(CACHE_NAME);
+      await cache.put(request, response.clone());
+    }
     return response;
   }));
 });
+
