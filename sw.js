@@ -1,5 +1,5 @@
 const CACHE_NAME = 'mountain-view-shell-v5';
-const PRECACHE_ASSETS = ["./assets/index-CILvOH2Z.js","./assets/index-DTe98Yeh.css"];
+const PRECACHE_ASSETS = ["./assets/index-D3tr0K9r.js","./assets/index-DTe98Yeh.css"];
 const SHELL_URLS = ['./', './index.html', './manifest.webmanifest', './favicon.svg', './icons/mountain-view-180.png', './icons/mountain-view-192.png', './icons/mountain-view-512.png', './icons/mountain-view-512-maskable.png', ...PRECACHE_ASSETS];
 
 self.addEventListener('install', event => {
