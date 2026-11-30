@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mountain-view-preview-shell-v5';
+const CACHE_NAME = 'mountain-view-preview-shell-v6';
 const SHELL_URLS = ['./', './index.html', './preview.html', './manifest.webmanifest', './favicon.svg', './icons/mountain-view-180.png', './icons/mountain-view-192.png', './icons/mountain-view-512.png', './icons/mountain-view-512-maskable.png'];
 
 self.addEventListener('install', event => {
@@ -36,4 +36,3 @@ self.addEventListener('fetch', event => {
     return response;
   }));
 });
-
